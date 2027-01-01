@@ -138,7 +138,7 @@ Match the existing package boundaries before adding a new abstraction.
 - Service-local chart truth lives under `charts/lfx-v2-newsletter-service/` and `docs/service-helm-chart.md`.
 - Shared chart conventions live in `lfx-v2-helm/docs/service-chart-patterns.md`.
 - Deployed values, image tags, database secret names, and environment promotion live in `lfx-v2-argocd`.
-- `openfga.enabled` is currently reserved for future use. Do not add FGA/indexer contract docs unless this service starts emitting those contracts.
+- `openfga.enabled` defaults to `true` and selects `openfga_check` on the gateway RuleSet's project routes. Do not add FGA/indexer contract docs unless this service starts emitting those contracts.
 
 ## Boundaries
 

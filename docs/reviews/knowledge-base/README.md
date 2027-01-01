@@ -111,7 +111,7 @@ The maintainer-blocking, cost-of-miss patterns from PR #3 and the contract-integ
 From the 2026-07-30 refresh, the two with the strongest evidence:
 
 - `render/no-hand-rolled-regex-html-parsing` — the repo's most-recurring lesson. Copilot independently rediscovered this class across **four** implementation attempts, and instances are still live in the production plain-text path. Its value is not catching a new bug; it is stopping the next re-implementation.
-- `chart/pii-route-must-not-fall-back-to-allow-all` — a RuleSet rule guarding project-scoped PII whose `allow_all` else-branch is the one that actually renders under the shipped `openfga.enabled: false` default.
+- `chart/pii-route-must-not-fall-back-to-allow-all` — a RuleSet rule guarding project-scoped PII whose `allow_all` else-branch renders wherever `openfga.enabled` is false.
 
 Also worth knowing: `ci/order-github-events-by-id-not-created-at` is a merge-gate approval-bypass class, and three of the new entries (`chart/new-route-must-be-wired-in-httproute-and-ruleset`, `test/fake-must-capture-scoping-arguments`, `ci/bot-login-regex-must-allow-bot-suffix`) were promoted specifically because they recurred across independent PRs — the textbook case for a KB.
 
