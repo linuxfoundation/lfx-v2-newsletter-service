@@ -43,13 +43,13 @@ Patterns for the service-local Helm chart: secret hygiene in the deployment temp
 
 ## `chart/pii-route-must-not-fall-back-to-allow-all` — Critical
 
-**Pattern:** a new Heimdall RuleSet rule guarding a route that returns PII is written with the chart's usual `{{- if .Values.openfga.enabled }} … openfga_check … {{- else }} … allow_all` shape. Because `values.yaml` ships `openfga.enabled: false`, the `else` branch is what actually renders, so every caller Heimdall authenticates can read any project's data on that route.
+**Pattern:** a new Heimdall RuleSet rule guarding a route that returns PII is written with the chart's usual `{{- if .Values.openfga.enabled }} … openfga_check … {{- else }} … allow_all` shape. Wherever `openfga.enabled` is false, the `else` branch is what renders, so every caller Heimdall authenticates can read any project's data on that route.
 
 **Detect:** in `charts/lfx-v2-newsletter-service/templates/ruleset.yaml`, for any added or changed rule whose route returns project-scoped personal data (unsubscribe opt-out lists, recipient addresses), confirm the rule uses `openfga_check` **unconditionally** — no `{{- if .Values.openfga.enabled }}` guard and no `allow_all` fallback. Check the current default in `values.yaml` (`openfga.enabled`) before assuming the guarded branch renders.
 
 **Empirical citation:** PR #52 (MERGED) `charts/lfx-v2-newsletter-service/templates/ruleset.yaml` — Copilot `3617160945` — "`values.yaml` sets `openfga.enabled: false`, so this branch renders `allow_all` … callers accepted by Heimdall can read any project's opt-out list." Resolved in `865fb80f`. Took two rounds to close (first the relation was tightened viewer→auditor, then the fallback was removed). Verified at HEAD `f13d015`: `values.yaml:307` still defaults `openfga.enabled: false`, and the two opt-out rules (`ruleset.yaml:271-284`, `:294-307`) are the only two of 14 rules with no `allow_all` fallback, with an explicit comment at `:267-270` recording why.
 
-**Failure message:** PII route's RuleSet rule falls back to `allow_all` when `openfga.enabled` is false (the shipped default) — cross-project data readable by any authenticated caller.
+**Failure message:** PII route's RuleSet rule falls back to `allow_all` when `openfga.enabled` is false — cross-project data readable by any authenticated caller.
 
 **Fix:** call `openfga_check` unconditionally on PII routes; do not wrap it in `{{- if .Values.openfga.enabled }}` and do not provide an `allow_all` else-branch. Follow the two existing opt-out rules as the reference shape.
 

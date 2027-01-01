@@ -120,7 +120,7 @@ When `heimdall.enabled=true`, the HTTPRoute attaches `heimdall-forward-body`.
 - The open pixel (`…/newsletter-opens/{newsletter_uid}`) and `/newsletters/unsubscribe` are intentionally unauthenticated because email clients request them without a user session (the unsubscribe link is authorized by its HMAC token).
 - The SendGrid event webhook (`POST /newsletters/sendgrid/events`, rendered only when the webhook key ref is set) is `allow_all` at the gateway because SendGrid posts events without a session; authenticity is the ECDSA signature plus a freshness window, verified in-app.
 
-`openfga.enabled=false` is the default. When false, most routes still work via `allow_all`, but the opt-out endpoints, the committee-scoped newsletter list, and the per-recipient analytics endpoint become unreachable. Enable OpenFGA to access them.
+`openfga.enabled=true` is the default. Set it to `false` only for a cluster without OpenFGA: most routes then work via `allow_all`, with no per-project permission checks, and the opt-out endpoints, the committee-scoped newsletter list, and the per-recipient analytics endpoint become unreachable.
 ## Local Development
 
 Use `charts/lfx-v2-newsletter-service/values.local.yaml.example` as the starting point for local overrides. The local values file is gitignored at `charts/lfx-v2-newsletter-service/values.local.yaml`.

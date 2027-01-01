@@ -29,6 +29,11 @@ app:
   requireUserAuth: false   # local dev only; production must validate JWTs
   jwksURL: ""
 
+# Per-project permission checks are on by default. Uncomment for a cluster
+# without OpenFGA; most project routes then fall back to allow_all.
+# openfga:
+#   enabled: false
+
 # Standalone local deployment: chart provisions both the Cluster and the Database CRs.
 database:
   mode: cluster+database
